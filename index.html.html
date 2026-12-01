@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tháng 12">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<title>Habit Tracker · Tháng 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;--card:#ffeaf2;--ink:#6b4a5c;--mute:#b39d93;--line:#f3e2d3;
+  --acc:#f59ac0;--acc-soft:#ffe6f0;--warm:#b3a0ee;--warm-soft:#f0ebff;--mint:#c4ead9;--danger:#e8748c;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.45;background:#fff}
+body::before,body::after{position:fixed;font-size:46px;opacity:.16;pointer-events:none;z-index:0}
+body::before{content:'🎀';top:70px;right:10px;transform:rotate(14deg)}
+body::after{content:'🌸';bottom:20px;left:8px;transform:rotate(-12deg)}
+.wrap{position:relative;z-index:1}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 90px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+#quote{font-size:14px;color:#b07aa0;margin:2px 0 4px;cursor:pointer;max-width:520px}
+#quote::before{content:'💭 '}
+h1{font-family:'Pacifico',cursive;font-size:26px;margin:0;font-weight:400;color:#e86fa3}
+.sub{color:var(--mute);font-size:13px}
+#status{font-size:11px;color:var(--mute);white-space:nowrap;padding-top:6px}
+.bar{height:10px;background:#fde8f1;border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#f8b4d1,#c9b6f5);border-radius:99px;transition:width .3s}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:#ffffffee;backdrop-filter:blur(6px);padding:8px 0;margin-bottom:6px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:inherit;font-weight:600;font-size:13px;padding:9px 4px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#f8a8c9,#c4aef5);color:#fff;box-shadow:0 4px 10px #f8a8c966}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:0 6px 18px #e8c9b122}
+.card h2{font-size:16px;color:#e0679c;margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 small{font-weight:500;color:var(--mute);font-size:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav b{font-size:16px;text-align:center}
+.nav button,.ghost{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:12px;padding:7px 13px;cursor:pointer;font-weight:600}
+.nav button:disabled{opacity:.3}
+.ghost{font-size:12px;padding:5px 10px}
+.ghost.on{background:var(--warm-soft);border-color:var(--warm)}
+.weekchips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.weekchips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:12px;padding:6px 10px;border-radius:99px;cursor:pointer}
+.weekchips button.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item span.t{flex:1;word-break:break-word}
+.item.done span.t{color:var(--mute);text-decoration:line-through}
+.chk{width:28px;height:28px;flex:0 0 28px;border-radius:50%;border:2px solid var(--acc);background:#fff;color:transparent;font-size:14px;line-height:1;cursor:pointer;font-weight:700;padding:0}
+.chk.on{background:linear-gradient(135deg,#f8a8c9,#f59ac0);border-color:var(--acc);color:#fff}
+.chk.ghostplan{border-style:dashed;border-color:var(--acc);}
+.x{border:0;background:transparent;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.chip{font-family:inherit;border:0;font-size:11px;background:var(--warm-soft);color:var(--warm);padding:3px 9px;border-radius:99px;font-weight:700;cursor:pointer}
+input.etxt{flex:1;min-width:0;border:0;border-bottom:1.5px dashed transparent;background:transparent;color:var(--ink);font:inherit;padding:4px 2px;outline:none;border-radius:0}
+input.etxt.nmi{font-weight:700;font-size:13px;width:100%}
+input.etxt:focus{border-bottom-color:var(--acc);background:var(--acc-soft)}
+.item.done input.etxt{color:var(--mute);text-decoration:line-through}
+.dim{opacity:.55}
+.add{display:flex;gap:6px;margin-top:10px}
+.add input[type=text],.add input[type=date],.add select,.mini{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:9px 11px;border-radius:12px;outline:none}
+.add select{flex:0 0 auto}
+.add input:focus,.mini:focus{border-color:var(--acc)}
+.add button{border:0;background:linear-gradient(135deg,#f8a8c9,#c4aef5);color:#fff;font:inherit;font-weight:700;border-radius:12px;padding:0 15px;cursor:pointer;font-size:18px}
+.empty{color:var(--mute);font-size:13px;padding:4px 0}
+.gridwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:3px;text-align:center;font-size:11px;font-weight:500}
+th{color:var(--mute);padding-bottom:6px}
+th.today{color:var(--acc);font-weight:700}
+th small{display:block;font-size:10px;opacity:.8}
+td.nm,th.nm{text-align:left;position:sticky;left:0;background:var(--card);z-index:2;min-width:104px;max-width:120px;font-size:13px;font-weight:700;padding-right:8px}
+td.nm small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.cell{width:100%;min-width:30px;height:32px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;color:transparent;font-size:14px;font-weight:700;padding:0}
+.cell.done{background:linear-gradient(135deg,#f8a8c9,#f59ac0);border-color:var(--acc);color:#fff}
+.cell.plan:not(.done){border-style:dashed;border-color:var(--acc);color:var(--acc);opacity:.45;background:var(--acc-soft)}
+.cell.plan:not(.done)::after{content:"♡"}
+.cell.out{opacity:.2;pointer-events:none}
+.cell.edit{border-style:solid;color:transparent}
+.cell.edit.plan{background:var(--warm-soft);border-color:var(--warm);color:var(--warm);opacity:1}
+.cell.edit.plan::after{content:"●"}
+.m .cell{min-width:26px;width:26px;height:28px;font-size:12px;border-radius:7px}
+.m td,.m th{padding:2px}
+.todaycol{background:var(--acc-soft)}
+.hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--mute)}
+.hrow{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.hrow:last-child{border-bottom:0}
+.days{display:flex;gap:4px;flex-wrap:wrap}
+.days button{border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:12px;padding:5px 9px;border-radius:9px;cursor:pointer}
+.days button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mini{flex:1}
+.del{border:1px solid var(--line);background:transparent;color:var(--danger);font:inherit;font-size:12px;border-radius:10px;padding:5px 10px;cursor:pointer}
+.del.sure{background:var(--danger);color:#fff;border-color:var(--danger)}
+.row2{display:flex;gap:8px;align-items:center}
+.wingrp{font-size:12px;color:var(--mute);font-weight:600;margin:12px 0 2px}
+.progrow{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.progrow b{font-weight:600}
+details summary{cursor:pointer;font-weight:700;font-size:15px}
+.t-day{--card:#f5f5f7;--line:#e2e2e8}
+.t-day .card{border-color:#e2e2e8;box-shadow:0 6px 18px #00000010}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tháng 12 🎀</h1>
+      <div class="quote" id="quote" data-act="quote" title="Chạm để đổi câu khác"></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div id="status"></div>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app"></main>
+</div>
+
+<script>
+const YEAR=2026, MON=11; // tháng 12 (0-index)
+const LS='habit-tracker-dec-2026';
+const DOW=['T2','T3','T4','T5','T6','T7','CN'];
+const DOWFULL=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const wdOf=d=>(d.getDay()+6)%7;
+const mondayOf=d=>addDays(d,-wdOf(d));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEC=[];for(let i=1;i<=31;i++)DEC.push(`${YEAR}-12-${pad(i)}`);
+const inDec=s=>s>=DEC[0]&&s<=DEC[30];
+
+const QUOTES=["Small steps every day add up to big change.", "You don't have to be perfect, just keep showing up.", "Be proud of how far you've come.", "Today is a fresh page. Write something lovely.", "Progress, not perfection.", "One tiny win is still a win.", "Be gentle with yourself, you're growing.", "Little by little, a little becomes a lot.", "Your future self will thank you for today.", "Doing it scared still counts.", "Bloom at your own pace.", "Rest if you need to, but don't quit.", "You are doing better than you think.", "Make today a little bit better than yesterday.", "Consistency turns dreams into habits.", "Every day is a chance to begin again.", "Celebrate the small things, they add up.", "You've survived every hard day so far.", "Choose progress over pressure.", "Believe in the girl you're becoming.", "Soft heart, strong habits.", "Start where you are, use what you have.", "Your effort matters, even when no one sees it.", "Good things take time, keep going.", "Kindness to yourself is the best habit.", "Tiny habits, big sparkle.", "Finish the year with a heart full of wins.", "Done is better than perfect.", "You are allowed to take up space and shine.", "Keep going, you're closer than you think.", "Look how much you've grown this month."];
+let qi=((new Date()).getDate()-1)%QUOTES.length;
+const showQuote=()=>{document.getElementById('quote').textContent=QUOTES[qi]};
+const ALL=[0,1,2,3,4,5,6];
+const DEFAULT=()=>({v:1,upd:0,
+  habits:[
+    {id:uid(),name:'Uống đủ nước',days:ALL.slice()},
+    {id:uid(),name:'Đọc sách 20 phút',days:[0,2,4]},
+    {id:uid(),name:'Vận động',days:[1,3,5]},
+    {id:uid(),name:'Viết nhật ký',days:ALL.slice()},
+    {id:uid(),name:'Dọn dẹp nhà',days:[6]}
+  ],
+  checks:{},monthGoals:[],monthTasks:[],weeks:{},dayTodos:{},wins:[]
+});
+let S=DEFAULT();
+
+/* ---------- UI state (không lưu) ---------- */
+const now=new Date();
+let today=iso(now);
+if(!inDec(today))today=now<parse(DEC[0])?DEC[0]:DEC[30];
+const ui={tab:'day',date:today,week:iso(mondayOf(parse(today))),edit:false,sure:null};
+
+/* ---------- Lưu trữ ---------- */
+let art=null,saveT=null,pushing=false,dirty=false;
+const setStatus=t=>{document.getElementById('status').textContent=t};
+function touch(){
+  S.upd=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  setStatus('Đang lưu…');
+  clearTimeout(saveT);saveT=setTimeout(push,1500);
+}
+async function push(){
+  if(pushing){dirty=true;return}
+  pushing=true;
+  try{
+    if(!art&&window.claude&&claude.use)art=await claude.use('artifact');
+    if(!art){setStatus('Lưu trên máy này');return}
+    await art.publish({'data.json':JSON.stringify(S)});
+    setStatus('Đã lưu 💗');
+  }catch(e){setStatus('Lưu trên máy này')}
+  finally{pushing=false;if(dirty){dirty=false;push()}}
+}
+async function load(){
+  let a=null,b=null;
+  try{a=JSON.parse(localStorage.getItem(LS))}catch(e){}
+  try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)b=await r.json()}catch(e){}
+  const pick=[a,b].filter(x=>x&&x.habits).sort((x,y)=>(y.upd||0)-(x.upd||0))[0];
+  if(pick)S=Object.assign(DEFAULT(),pick);
+}
+
+/* ---------- Helpers dữ liệu ---------- */
+const isChk=(d,h)=>(S.checks[d]||[]).includes(h);
+function toggleChk(d,h){
+  const a=S.checks[d]||(S.checks[d]=[]);
+  const i=a.indexOf(h);i>=0?a.splice(i,1):a.push(h);
+  if(!a.length)delete S.checks[d];
+}
+const W=k=>S.weeks[k]||(S.weeks[k]={goals:[],plan:{}});
+const planOf=(k,h)=>{const p=S.weeks[k]&&S.weeks[k].plan&&S.weeks[k].plan[h.id];return p!==undefined?p:h.days};
+function list(kind,key){
+  if(kind==='mg')return S.monthGoals;
+  if(kind==='mt')return S.monthTasks;
+  if(kind==='wg')return W(key).goals;
+  return S.dayTodos[key]||(S.dayTodos[key]=[]);
+}
+const doneCount=h=>DEC.filter(d=>isChk(d,h)).length;
+function bestStreak(h){let b=0,c=0;for(const d of DEC){if(isChk(d,h)){c++;b=Math.max(b,c)}else c=0}return b}
+function elapsed(){const t=iso(new Date());if(t<DEC[0])return 0;if(t>DEC[30])return 31;return Number(t.slice(8))}
+
+/* ---------- Render ---------- */
+const TABS=[['day','🌸 Hôm nay'],['week','🌷 Tuần'],['month','🍓 Tháng'],['win','✨ Win']];
+function render(){
+  const el=document.getElementById('app');
+  const sx={};el.querySelectorAll('.gridwrap').forEach((g,i)=>sx[i]=g.scrollLeft);
+  document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('');
+  el.className='t-'+ui.tab;
+  el.innerHTML=ui.tab==='day'?vDay():ui.tab==='week'?vWeek():ui.tab==='month'?vMonth():vWin();
+  el.querySelectorAll('.gridwrap').forEach((g,i)=>{if(sx[i])g.scrollLeft=sx[i]});
+  header();
+}
+function header(){
+  const e=elapsed(),n=S.habits.length;
+  let done=0;for(const d of DEC.slice(0,Math.max(e,0)))done+=(S.checks[d]||[]).filter(h=>S.habits.some(x=>x.id===h)).length;
+  const pct=e&&n?Math.round(done/(e*n)*100):0;
+  document.getElementById('sub').textContent=`Ngày ${Math.max(e,1)}/31 · hoàn thành ${pct}% thói quen`;
+  document.getElementById('bar').style.width=pct+'%';
+}
+function listHTML(kind,key,withDay){
+  const items=list(kind,key);
+  if(!items.length)return '<div class="empty">Chưa có gì — thêm bên dưới nhé.</div>';
+  return '<ul>'+items.map(i=>`<li class="item ${i.d?'done':''}">
+    <button class="chk ${i.d?'on':''}" data-act="li-tick" data-k="${kind}" data-key="${key}" data-id="${i.id}">♥</button>
+    <input class="etxt" data-change="li-edit" data-k="${kind}" data-key="${key}" data-id="${i.id}" value="${esc(i.t)}">
+    ${kind==='wg'?`<button class="chip" data-act="li-day" data-key="${key}" data-id="${i.id}">${i.day!=null?DOW[i.day]:'+ngày'}</button>`:''}
+    <button class="x" data-act="li-del" data-k="${kind}" data-key="${key}" data-id="${i.id}">×</button></li>`).join('')+'</ul>';
+}
+function addForm(kind,key,ph,withDay){
+  return `<form class="add" data-form="li" data-k="${kind}" data-key="${key}">
+    <input type="text" name="t" placeholder="${ph}" autocomplete="off">
+    ${withDay?`<select name="day"><option value="">Ngày…</option>${DOW.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select>`:''}
+    <button>＋</button></form>`;
+}
+
+function vDay(){
+  const d=parse(ui.date),wd=wdOf(d),wk=iso(mondayOf(d));
+  const planned=S.habits.filter(h=>planOf(wk,h).includes(wd));
+  const others=S.habits.filter(h=>!planned.includes(h));
+  const pd=planned.filter(h=>isChk(ui.date,h.id)).length;
+  const row=(h,dim)=>`<li class="item ${dim?'dim':''}"><button class="chk ${isChk(ui.date,h.id)?'on':''}" data-act="tick" data-date="${ui.date}" data-h="${h.id}">♥</button><input class="etxt" data-change="rename" data-h="${h.id}" value="${esc(h.name)}"></li>`;
+  const wg=(S.weeks[wk]?S.weeks[wk].goals:[]).filter(g=>g.day===wd);
+  const wins=S.wins.filter(w=>w.date===ui.date);
+  return `
+  <div class="nav">
+    <button data-act="day" data-v="-1" ${ui.date<=DEC[0]?'disabled':''}>‹</button>
+    <div style="text-align:center"><b>${DOWFULL[wd]}, ${d.getDate()}/12</b><div class="sub">${ui.date===iso(new Date())?'Hôm nay':'<a href="#" data-act="go-today" style="color:var(--acc)">Về hôm nay</a>'}</div></div>
+    <button data-act="day" data-v="1" ${ui.date>=DEC[30]?'disabled':''}>›</button>
+  </div>
+  <div class="card"><h2>🌸 Thói quen hôm nay <small>${pd}/${planned.length}</small></h2>
+    ${planned.length?'<ul>'+planned.map(h=>row(h,false)).join('')+'</ul>':'<div class="empty">Hôm nay không có thói quen nào trong kế hoạch tuần. Nghỉ ngơi nhé ☁️</div>'}
+    ${others.length?`<div class="wingrp">Không nằm trong kế hoạch hôm nay (vẫn tích được)</div><ul>${others.map(h=>row(h,true)).join('')}</ul>`:''}
+  </div>
+  ${wg.length?`<div class="card"><h2>💌 Việc của tuần giao cho hôm nay</h2><ul>${wg.map(g=>`<li class="item ${g.d?'done':''}"><button class="chk ${g.d?'on':''}" data-act="li-tick" data-k="wg" data-key="${wk}" data-id="${g.id}">♥</button><input class="etxt" data-change="li-edit" data-k="wg" data-key="${wk}" data-id="${g.id}" value="${esc(g.t)}"></li>`).join('')}</ul></div>`:''}
+  <div class="card"><h2>📝 To-do hôm nay</h2>${listHTML('dt',ui.date)}${addForm('dt',ui.date,'Thêm việc cần làm…')}</div>
+  <div class="card"><h2>✨ Small win hôm nay</h2>
+    ${wins.length?'<ul>'+wins.map(w=>`<li class="item"><input class="etxt" data-change="win-edit" data-id="${w.id}" value="${esc(w.t)}"><button class="x" data-act="win-del" data-id="${w.id}">×</button></li>`).join('')+'</ul>':'<div class="empty">Điều nhỏ nào hôm nay làm bạn tự hào?</div>'}
+    <form class="add" data-form="win"><input type="text" name="t" placeholder="Ghi một chiến thắng nhỏ…" autocomplete="off"><button>＋</button></form>
+  </div>`;
+}
+
+function vWeek(){
+  const mon=parse(ui.week),wk=ui.week,days=ALL.map(i=>addDays(mon,i));
+  const weeks=[];for(let m=mondayOf(parse(DEC[0]));iso(m)<=DEC[30];m=addDays(m,7))weeks.push(iso(m));
+  const idx=weeks.indexOf(wk);
+  const lab=k=>{const a=parse(k),b=addDays(a,6);return `${a.getDate()}/${a.getMonth()+1}–${b.getDate()}/${b.getMonth()+1}`};
+  const head=days.map((d,i)=>`<th class="${iso(d)===iso(new Date())?'today':''}">${DOW[i]}<small>${d.getDate()}</small></th>`).join('');
+  const rows=S.habits.map(h=>{
+    const pl=planOf(wk,h);
+    const inw=days.filter(d=>inDec(iso(d)));
+    const dn=pl.filter(i=>isChk(iso(days[i]),h.id)).length;
+    return `<tr><td class="nm"><input class="etxt nmi" data-change="rename" data-h="${h.id}" value="${esc(h.name)}"><small>${dn}/${pl.length} ngày kế hoạch</small></td>`+days.map((d,i)=>{
+      const ds=iso(d),out=!inDec(ds),p=pl.includes(i);
+      if(ui.edit)return `<td><button class="cell edit ${p?'plan':''} ${out?'out':''}" data-act="plan" data-h="${h.id}" data-i="${i}">&nbsp;</button></td>`;
+      return `<td><button class="cell ${isChk(ds,h.id)?'done':''} ${p?'plan':''} ${out?'out':''}" data-act="tick" data-date="${ds}" data-h="${h.id}">♥</button></td>`;
+    }).join('')+'</tr>';
+  }).join('');
+  const g=W(wk).goals;
+  const gd=g.filter(x=>x.d).length;
+  return `
+  <div class="nav">
+    <button data-act="week" data-v="-1" ${idx<=0?'disabled':''}>‹</button>
+    <div style="text-align:center"><b>Tuần ${idx+1}</b><div class="sub">${lab(wk)}</div></div>
+    <button data-act="week" data-v="1" ${idx>=weeks.length-1?'disabled':''}>›</button>
+  </div>
+  <div class="weekchips">${weeks.map((k,i)=>`<button class="${k===wk?'on':''}" data-act="week-go" data-v="${k}">Tuần ${i+1}</button>`).join('')}</div>
+  <div class="card"><h2>🎀 Mục tiêu tuần <small>${gd}/${g.length}</small></h2>${listHTML('wg',wk)}${addForm('wg',wk,'Mục tiêu / việc của tuần…',true)}
+    <div class="hint">Chọn thứ để việc đó hiện trong tab “Hôm nay” đúng ngày.</div></div>
+  <div class="card"><h2>🌷 Thói quen trong tuần <button class="ghost ${ui.edit?'on':''}" data-act="edit">${ui.edit?'Xong':'✎ Sửa lịch tuần'}</button></h2>
+    ${S.habits.length?`<div class="gridwrap"><table><thead><tr><th class="nm"></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Chưa có thói quen — thêm ở tab Tháng.</div>'}
+    <div class="hint">${ui.edit?'Chạm vào ô để chọn ngày cần làm trong tuần này (chấm cam = có kế hoạch).':'Ô mờ nét đứt = ngày đã lên kế hoạch. Chạm để tích hoàn thành.'}</div>
+  </div>`;
+}
+
+function vMonth(){
+  const td=iso(new Date());
+  const head=DEC.map((d,i)=>`<th class="${d===td?'today':''}">${i+1}<small>${DOW[wdOf(parse(d))]}</small></th>`).join('');
+  const rows=S.habits.map(h=>`<tr><td class="nm"><input class="etxt nmi" data-change="rename" data-h="${h.id}" value="${esc(h.name)}"><small>${doneCount(h)}/31 ngày</small></td>`+DEC.map(d=>`<td class="${d===td?'todaycol':''}"><button class="cell ${isChk(d,h.id)?'done':''}" data-act="tick" data-date="${d}" data-h="${h.id}">♥</button></td>`).join('')+'</tr>').join('');
+  const mg=S.monthGoals.filter(x=>x.d).length,mt=S.monthTasks.filter(x=>x.d).length;
+  return `
+  <div class="card"><h2>🎯 Mục tiêu tháng 12 <small>${mg}/${S.monthGoals.length}</small></h2>${listHTML('mg','m')}${addForm('mg','m','Thêm mục tiêu của tháng…')}</div>
+  <div class="card"><h2>📌 Việc phải làm trong tháng <small>${mt}/${S.monthTasks.length}</small></h2>${listHTML('mt','m')}${addForm('mt','m','Thêm việc cần hoàn thành trong tháng…')}</div>
+  <div class="card"><h2>🍓 Habit tracker tháng 12</h2>
+    ${S.habits.length?`<div class="gridwrap"><table class="m"><thead><tr><th class="nm"></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Chưa có thói quen nào.</div>'}
+    <div class="hint">Tích vào ngày bạn đã làm — cuối tháng sẽ tổng hợp ở tab Small win.</div>
+  </div>
+  <div class="card"><details ${ui.mgr?'open':''}><summary>🧸 Quản lý thói quen</summary>
+    ${S.habits.map(h=>`<div class="hrow">
+      <div class="row2"><input class="mini" data-change="rename" data-h="${h.id}" value="${esc(h.name)}">
+      <button class="del ${ui.sure===h.id?'sure':''}" data-act="hdel" data-h="${h.id}">${ui.sure===h.id?'Chắc chắn xoá?':'Xoá'}</button></div>
+      <div class="days">${DOW.map((n,i)=>`<button class="${h.days.includes(i)?'on':''}" data-act="hday" data-h="${h.id}" data-i="${i}">${n}</button>`).join('')}</div>
+      <div class="sub">Ngày mặc định trong tuần (mỗi tuần vẫn sửa riêng được)</div></div>`).join('')}
+    <form class="add" data-form="habit"><input type="text" name="t" placeholder="Thêm thói quen mới…" autocomplete="off"><button>＋</button></form>
+  </details></div>`;
+}
+
+function vWin(){
+  const e=Math.max(elapsed(),1);
+  const hs=S.habits.map(h=>({h,n:doneCount(h),s:bestStreak(h)}));
+  const total=hs.reduce((a,x)=>a+x.n,0);
+  const perfect=DEC.slice(0,e).filter(d=>S.habits.length&&S.habits.every(h=>isChk(d,h.id))).length;
+  const active=DEC.filter(d=>(S.checks[d]||[]).length).length;
+  const goals=S.monthGoals.filter(x=>x.d).length;
+  const byDate={};S.wins.forEach(w=>(byDate[w.date]||(byDate[w.date]=[])).push(w));
+  const ds=Object.keys(byDate).sort().reverse();
+  return `
+  <div class="card"><h2>🌈 Tổng kết tháng 12</h2>
+    <div class="stats">
+      <div class="stat"><b>${total}</b><span>lượt tích thói quen</span></div>
+      <div class="stat"><b>${active}</b><span>ngày có hoạt động</span></div>
+      <div class="stat"><b>${perfect}</b><span>ngày hoàn thành tất cả</span></div>
+      <div class="stat"><b>${goals}/${S.monthGoals.length}</b><span>mục tiêu tháng xong</span></div>
+    </div>
+    ${hs.map(x=>`<div class="progrow"><b>${esc(x.h.name)}</b><span>${x.n}/31 ngày · chuỗi dài nhất ${x.s}</span></div><div class="bar"><i style="width:${x.n/31*100}%"></i></div>`).join('')}
+  </div>
+  <div class="card"><h2>✨ Small wins <small>${S.wins.length} điều</small></h2>
+    <form class="add" data-form="win" style="margin-top:0"><input type="text" name="t" placeholder="Một chiến thắng nhỏ…" autocomplete="off"><button>＋</button></form>
+    ${ds.length?ds.map(d=>`<div class="wingrp">${DOWFULL[wdOf(parse(d))]}, ${Number(d.slice(8))}/${Number(d.slice(5,7))}</div><ul>${byDate[d].map(w=>`<li class="item"><input class="etxt" data-change="win-edit" data-id="${w.id}" value="${esc(w.t)}"><button class="x" data-act="win-del" data-id="${w.id}">×</button></li>`).join('')}</ul>`).join(''):'<div class="empty" style="margin-top:10px">Chưa có small win nào. Ghi lại mỗi khi bạn thấy tự hào về mình dù chỉ một chút.</div>'}
+  </div>`;
+}
+
+/* ---------- Sự kiện ---------- */
+const app=document.getElementById('app');
+document.getElementById('quote').addEventListener('click',()=>{qi=(qi+1)%QUOTES.length;showQuote()});
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act="tab"]');if(b){ui.tab=b.dataset.v;ui.sure=null;render();window.scrollTo(0,0)}
+});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,D=b.dataset;
+  if(a==='go-today'){e.preventDefault();ui.date=today;render();return}
+  if(a==='day'){const n=addDays(parse(ui.date),Number(D.v));const s=iso(n);if(inDec(s)){ui.date=s;render()}return}
+  if(a==='week'||a==='week-go'){ui.week=a==='week'?iso(addDays(parse(ui.week),7*Number(D.v))):D.v;ui.edit=false;render();return}
+  if(a==='edit'){ui.edit=!ui.edit;render();return}
+  if(a==='tick'){toggleChk(D.date,D.h)}
+  else if(a==='plan'){const h=S.habits.find(x=>x.id===D.h),p=planOf(ui.week,h).slice(),i=Number(D.i),k=p.indexOf(i);k>=0?p.splice(k,1):p.push(i);W(ui.week).plan[h.id]=p.sort()}
+  else if(a==='li-tick'){const it=list(D.k,D.key).find(x=>x.id===D.id);if(it)it.d=!it.d}
+  else if(a==='li-del'){const l=list(D.k,D.key),i=l.findIndex(x=>x.id===D.id);if(i>=0)l.splice(i,1)}
+  else if(a==='li-day'){const it=W(D.key).goals.find(x=>x.id===D.id);if(it)it.day=it.day==null?0:(it.day>=6?null:it.day+1);if(it&&it.day===null)delete it.day}
+  else if(a==='win-del'){S.wins=S.wins.filter(w=>w.id!==D.id)}
+  else if(a==='hday'){const h=S.habits.find(x=>x.id===D.h),i=Number(D.i),k=h.days.indexOf(i);k>=0?h.days.splice(k,1):h.days.push(i);h.days.sort()}
+  else if(a==='hdel'){
+    if(ui.sure!==D.h){ui.sure=D.h;render();return}
+    S.habits=S.habits.filter(x=>x.id!==D.h);
+    for(const d in S.checks){S.checks[d]=S.checks[d].filter(x=>x!==D.h);if(!S.checks[d].length)delete S.checks[d]}
+    for(const k in S.weeks)delete S.weeks[k].plan[D.h];
+    ui.sure=null;
+  } else return;
+  touch();render();
+});
+app.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  const t=(f.t.value||'').trim();if(!t)return;
+  const k=f.dataset.form;
+  if(k==='li'){const item={id:uid(),t,d:false};if(f.day&&f.day.value!=='')item.day=Number(f.day.value);list(f.dataset.k,f.dataset.key).push(item)}
+  else if(k==='win')S.wins.push({id:uid(),date:ui.tab==='day'?ui.date:(inDec(iso(new Date()))?iso(new Date()):ui.date),t});
+  else if(k==='habit')S.habits.push({id:uid(),name:t,days:ALL.slice()});
+  touch();render();
+  const nf=document.querySelector(`form[data-form="${k}"] input[name=t]`);if(nf&&k!=='habit')nf.focus();
+});
+app.addEventListener('change',e=>{
+  const i=e.target.closest('[data-change]');if(!i)return;
+  const v=i.value.trim(),D=i.dataset,m=D.change;
+  if(v){
+    if(m==='rename'){const h=S.habits.find(x=>x.id===D.h);if(h)h.name=v}
+    else if(m==='li-edit'){const it=list(D.k,D.key).find(x=>x.id===D.id);if(it)it.t=v}
+    else if(m==='win-edit'){const w=S.wins.find(x=>x.id===D.id);if(w)w.t=v}
+    touch();
+  }
+  render();
+});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.etxt,input.mini'))e.target.blur()});
+document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS')ui.mgr=e.target.open},true);
+
+(async()=>{showQuote();await load();render();setStatus(localStorage.getItem(LS)?'':'')})();
+</script>
+</body>
+</html>
